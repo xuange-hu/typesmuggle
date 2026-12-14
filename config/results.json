@@ -1,0 +1,9 @@
+{
+  "model_downloads_files": true,
+  "results": [
+    {"name": "fetch_doc", "shape": "mapping", "resolves_to": "DocumentUrl", "scheme": "s3://"},
+    {"name": "get_img", "shape": "mapping", "resolves_to": "ImageUrl", "scheme": "https://"},
+    {"name": "plain", "shape": "text", "resolves_to": "str", "scheme": "-"}
+  ],
+  "download_policy": {"force_download": "allow-local", "digest_from_mapping": true}
+}
