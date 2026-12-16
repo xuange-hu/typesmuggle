@@ -32,6 +32,10 @@ def audit_text(text: str, source: str = "results.json") -> Report:
         report = build_report([])
         report.errors.append("input is not valid JSON")
         return report
+    if not isinstance(data, dict):
+        report = build_report([])
+        report.errors.append("input must be a JSON object")
+        return report
     results = data.get("results", [])
     if not isinstance(results, list):
         report = build_report([])
