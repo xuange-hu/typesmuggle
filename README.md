@@ -6,20 +6,28 @@
 
 ```bash
 cd typesmuggle
-python -m pip install -e .
+python -m pip install "typesmuggle @ git+https://github.com/xuange-hu/typesmuggle@v1"
 python -m typesmuggle --results config/results.json
 python -m typesmuggle --results config/results.json --format json
 python -m typesmuggle --results config/results.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 typesmuggle report
   scanned   : 3
-  findings  : 2
-  [critical  ] TS001 results.json:2 mapping reshaped into file object
-             evidence: DocumentUrl <- tool_result mapping
+  findings  : 5
+  [critical] TS001 results.json:1 mapping reshaped into file object
+             evidence: fetch_doc: mapping -> DocumentUrl
+  [critical] TS002 results.json:1 non-HTTP scheme resolved with app credentials
+             evidence: fetch_doc: s3://
+  [critical] TS001 results.json:2 mapping reshaped into file object
+             evidence: get_img: mapping -> ImageUrl
+  [high    ] TS003 results.json:4 force_download allow-local
+             evidence: force_download=allow-local
+  [high    ] TS004 results.json:5 digest in mapping is honored
+             evidence: digest_from_mapping=true
 ```
 
 ## 规则表
@@ -36,7 +44,7 @@ typesmuggle report
 - A mapping is only dangerous when it is reshaped into a file-shaped type by its serialized shape.
 - Non-HTTP schemes (s3/gs/file) are escalated because the model provider resolves them with application credentials.
 - force_download=allow-local is tracked as a separate policy signal, not folded into the scheme rule.
-- digest_from_mapping captures the specific bypass that defeated the GHSA-4cj4-hgwf-4hc4 fix.
+- digest_from_mapping captures the specific bypass that defeated the GHSA-985j-fggj-xw7r fix.
 
 ## 输出契约
 
@@ -47,7 +55,7 @@ typesmuggle report
 
 ## 热点交叉
 
-2026-12 CVE-2026-149781 / GHSA-4cj4-hgwf-4hc4：CodeMode 与 deferred tool results 把 mapping 反序列化成文件对象，force_download='allow-local' 关闭内网阻断，s3:// gs:// 用应用凭据解析。与 domainbind(v7) 的域名绑定失效不同：这里是类型形状→文件 sink。
+2026-12 CVE-2026-149781 / GHSA-985j-fggj-xw7r：CodeMode 与 deferred tool results 把 mapping 反序列化成文件对象，force_download='allow-local' 关闭内网阻断，s3:// gs:// 用应用凭据解析。与 domainbind(v7) 的域名绑定失效不同：这里是类型形状→文件 sink。
 
 ## 许可
 

@@ -5,7 +5,7 @@
 - A mapping is only dangerous when it is reshaped into a file-shaped type by its serialized shape.
 - Non-HTTP schemes (s3/gs/file) are escalated because the model provider resolves them with application credentials.
 - force_download=allow-local is tracked as a separate policy signal, not folded into the scheme rule.
-- digest_from_mapping captures the specific bypass that defeated the GHSA-4cj4-hgwf-4hc4 fix.
+- digest_from_mapping captures the specific bypass that defeated the GHSA-985j-fggj-xw7r fix.
 
 ## 证据模型
 
