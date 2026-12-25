@@ -1,5 +1,8 @@
 # typesmuggle
 
+
+[![ci](https://github.com/xuange-hu/typesmuggle/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/typesmuggle/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/typesmuggle/releases/tag/v1)
+
 **Pydantic AI CVE-2026-149781：工具返回的普通数据被「按形状」重塑成 ImageUrl/DocumentUrl/UploadedFile，模型带着应用凭据去读 s3:// 对象。typesmuggle 把这条类型混淆链钉在声明上。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
